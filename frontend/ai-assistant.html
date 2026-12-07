@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИИ-помощник по стилю</title>
+    <!-- Подключаем единую табличку стилей -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Markdown-рендеринг для ответов ИИ -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+</head>
+<body>
+
+    <!-- Основной контент страницы -->
+    <main class="main-content">
+        
+        <!-- Герой-секция -->
+        <section class="hero">
+            <h1>Твой ИИ-помощник по стилю</h1>
+            <p>Одежда — это искусство самовыражения, но иногда сложно понять, с чего начать. Наш ИИ-помощник создан, чтобы сделать процесс подбора стиля простым, увлекательным и персонализированным.</p>
+            <p>Искусственный интеллект проанализирует ваш запрос, учтет современные тренды и основные принципы стилевой гармонии, чтобы предложить идеальные варианты для любой ситуации — от деловой встречи до романтического свидания.</p>
+            <p>Просто опишите ситуацию, свои предпочтения или задайте вопрос о стиле, и получите детальные рекомендации, которые помогут вам выглядеть уверенно и гармонично в любой обстановке.</p>
+        </section>
+        
+        <!-- Секция чата с ИИ -->
+        <section class="ai-section">
+            <h2>Чат с ИИ-стилистом</h2>
+            <p>Задайте любой вопрос о моде, трендах или подборе одежды.</p>
+            
+            <div class="chat-container">
+                <div class="chat-toolbar">
+                    <button class="chat-reset-btn" id="resetBtn" title="Начать новый диалог">Новый диалог</button>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message ai-message">
+                        <div class="message-bubble ai-bubble">
+                            Здравствуйте! Я ваш персональный ИИ-стилист, и я очень рада помочь вам раскрыть вашу индивидуальность через одежду.<br><br>
+                            Мы можем вместе:<br>
+                            • Найти ваш неповторимый стиль<br>
+                            • Подобрать гармоничные образы для важных событий<br>
+                            • Научиться красиво сочетать цвета и фактуры<br>
+                            • Разобрать гардероб и расставить акценты<br><br>
+                            Расскажите, что вас беспокоит или к какому событию вы готовитесь? Можете также выбрать один из быстрых вопросов ниже.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-area">
+                    <input type="text" 
+                        class="chat-input" 
+                        id="userInput" 
+                        placeholder="Например: 'Какой стиль подойдет для собеседования?'"
+                        autocomplete="off">
+                    <input type="file" id="fileInput" accept="image/*" style="display:none">
+                    <button class="chat-attach-btn" id="attachBtn" title="Прикрепить файл"> 📷</button>
+                    <button class="chat-send-btn" id="sendBtn" onclick="sendMessage()">Отправить</button>
+                </div>
+                <div class="image-preview" id="imagePreview" style="display:none;">
+                    <img id="previewImg" alt="preview">
+                    <button id="removeImageBtn" title="Убрать">✕</button>
+                </div>
+                
+            </div>
+            
+            <div class="info-box">
+                <h3>Как пользоваться:</h3>
+                <p>• <strong>Напишите вопрос</strong> в поле ввода выше и нажмите «Отправить»</p>
+                <p>• <strong>Выберите быстрый вопрос</strong> из карточек ниже для мгновенного ответа</p>
+                <p>• <strong>Задавайте уточняющие вопросы</strong> для более точного совета</p>
+                <p>• <strong>Можно спросить про:</strong> стили, цвета, сочетания, мероприятия, сезонную одежду</p>
+                <p> Обратите внимание, что если в чате со стилистом есть фотографии, то для сохранения контексат диалога, необходимо отправлять их с <strong>каждым</strong> сообщением</p>
+            </div>
+        </section>
+        
+        <h2 class="section-title">Быстрые вопросы</h2>
+        
+        <!-- Сетка карточек быстрых вопросов -->
+        <div class="styles-grid">
+            <div class="style-card" onclick="askQuickQuestion('Что надеть на первое свидание?')">
+                <div class="card-content">
+                    <h3>Первое свидание</h3>
+                    <p>Идеальные образы для первого свидания, которые создадут хорошее впечатление.</p>
+                </div>
+            </div>
+            
+            <div class="style-card" onclick="askQuickQuestion('Как одеваться в университет?')">
+                <div class="card-content">
+                    <h3>Университет</h3>
+                    <p>Удобные и стильные варианты для учебных будней.</p>
+                </div>
+            </div>
+            
+            <div class="style-card" onclick="askQuickQuestion('Подбери образ для прогулки с друзьями')">
+                <div class="card-content">
+                    <h3>Прогулка с друзьями</h3>
+                    <p>Неформальные и комфортные образы для встреч с друзьями.</p>
+                </div>
+            </div>
+            
+            <div class="style-card" onclick="askQuickQuestion('Как определить свой стиль?')">
+                <div class="card-content">
+                    <h3>Мой стиль</h3>
+                    <p>Помощь в определении вашего уникального стилевого направления.</p>
+                </div>
+            </div>
+            
+            <div class="style-card" onclick="askQuickQuestion('Что носить зимой?')">
+                <div class="card-content">
+                    <h3>Зимний образ</h3>
+                    <p>Теплые и стильные варианты для холодного времени года.</p>
+                </div>
+            </div>
+            
+            <div class="style-card" onclick="askQuickQuestion('Как сочетать цвета в одежде?')">
+                <div class="card-content">
+                    <h3>Сочетание цветов</h3>
+                    <p>Основы цветовых комбинаций для гармоничных образов.</p>
+                </div>
+            </div>
+        </div>
+        
+        <a href="index.html" class="wide-ai-button">
+            ← Вернуться на главную страницу
+        </a>
+        
+    </main>
+
+    <!-- Подключаем скрипт для динамического меню (хедер, боковая панель, оверлей) -->
+    <script src="menu.js"></script>
+
+    <!-- Скрипт логики чата -->
+    <script>
+    const BACKEND_URL = 'http://localhost:3000';
+    
+    const chatMessages = document.getElementById('chatMessages');
+    const userInput = document.getElementById('userInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const attachBtn = document.getElementById('attachBtn');
+    const fileInput = document.getElementById('fileInput');
+    const imagePreview = document.getElementById('imagePreview');
+    const previewImg = document.getElementById('previewImg');
+    const removeImageBtn = document.getElementById('removeImageBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    let pendingImageDataUrl = null; // base64 data URL выбранной картинки
+    let lastResponseId = null;      // ID последнего ответа для памяти
+
+    // ===== Работа с картинкой =====
+    attachBtn.addEventListener('click', () => fileInput.click());
+
+    fileInput.addEventListener('change', () => {
+        const file = fileInput.files[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+            showPopup('Можно прикреплять только изображения', true);
+            fileInput.value = '';
+            return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+            showPopup('Файл больше 5 МБ', true);
+            fileInput.value = '';
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            pendingImageDataUrl = e.target.result; // data:image/png;base64,....
+            previewImg.src = pendingImageDataUrl;
+            imagePreview.style.display = 'flex';
+        };
+        reader.readAsDataURL(file);
+    });
+
+    removeImageBtn.addEventListener('click', clearPendingImage);
+
+    function clearPendingImage() {
+        pendingImageDataUrl = null;
+        fileInput.value = '';
+        previewImg.src = '';
+        imagePreview.style.display = 'none';
+    }
+
+    // ===== Добавление сообщений =====
+    function addMessage(text, sender, imageDataUrl = null) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${sender}-message`;
+        
+        const bubble = document.createElement('div');
+        bubble.className = `message-bubble ${sender}-bubble`;
+
+        if (imageDataUrl) {
+            const img = document.createElement('img');
+            img.src = imageDataUrl;
+            img.className = 'chat-image';
+            img.alt = 'Изображение';
+            bubble.appendChild(img);
+        }
+
+        if (text) {
+            if (sender === 'ai') {
+                const md = document.createElement('div');
+                md.innerHTML = DOMPurify.sanitize(marked.parse(text));
+                console.log('HTML ответа ИИ:', md.innerHTML);
+                // В ответе ИИ могут прийти <img> — разрешаем только https-источники
+                md.querySelectorAll('img').forEach(img => {
+                    const src = img.getAttribute('src') || '';
+                    if (!/^https?:\/\//i.test(src) && !src.startsWith('data:image/')) {
+                        img.remove();
+                    } else {
+                        img.classList.add('chat-image');
+                        img.loading = 'lazy';
+                    }
+                });
+                // Открываем все ссылки в новой вкладке
+                md.querySelectorAll('a').forEach(link => {
+                    link.setAttribute('target', '_blank');
+                    link.setAttribute('rel', 'noopener noreferrer');
+                });
+                bubble.appendChild(md);
+            } else {
+                const t = document.createElement('div');
+                t.textContent = text;
+                t.innerHTML = t.innerHTML.replace(/\n/g, '<br>');
+                bubble.appendChild(t);
+            }
+        }
+        
+        messageDiv.appendChild(bubble);
+        chatMessages.appendChild(messageDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function showTyping() {
+        const typingDiv = document.createElement('div');
+        typingDiv.className = 'message ai-message';
+        typingDiv.id = 'typingIndicator';
+        const bubble = document.createElement('div');
+        bubble.className = 'message-bubble ai-bubble';
+        bubble.innerHTML = 'Стилист подбирает ответ...';
+        typingDiv.appendChild(bubble);
+        chatMessages.appendChild(typingDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function hideTyping() {
+        const typing = document.getElementById('typingIndicator');
+        if (typing) typing.remove();
+    }
+
+    function askQuickQuestion(question) {
+        userInput.value = question;
+        userInput.focus();
+        sendMessage();
+    }
+
+    async function sendMessage() {
+        const message = userInput.value.trim();
+        const hasImage = !!pendingImageDataUrl;
+
+        if (!message && !hasImage) {
+            showPopup('Введите сообщение или прикрепите картинку!', true);
+            return;
+        }
+
+        const imageToSend = pendingImageDataUrl;
+
+        userInput.value = '';
+        clearPendingImage();
+        userInput.disabled = true;
+        sendBtn.disabled = true;
+        sendBtn.textContent = '...';
+
+        addMessage(message, 'user', imageToSend);
+        showTyping();
+
+        try {
+            const response = await fetch(`${BACKEND_URL}/api/chat`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    message: message,
+                    image: imageToSend,
+                    userId: 'web-user',
+                    previous_response_id: lastResponseId  // Передаём ID для памяти
+                })
+            });
+
+            hideTyping();
+            const data = await response.json();
+
+            if (data.success) {
+                addMessage(data.reply, 'ai');
+                // Сохраняем новый ID для следующего сообщения
+                if (data.response_id) {
+                    lastResponseId = data.response_id;
+                }
+            } else {
+                addMessage(`Ошибка: ${data.error}`, 'ai');
+                showPopup('Ошибка при получении ответа', true);
+            }
+        } catch (error) {
+            hideTyping();
+            addMessage('Не могу подключиться к серверу.<br>Проверьте подключение к интернету.', 'ai');
+            showPopup('Ошибка соединения с сервером!', true);
+            console.error('Ошибка чата:', error);
+        } finally {
+            userInput.disabled = false;
+            sendBtn.disabled = false;
+            sendBtn.textContent = 'Отправить';
+            userInput.focus();
+        }
+    }
+
+
+    // ===== Очистка чата =====
+    function resetChat() {
+        if (sendBtn.disabled) {
+            showPopup('Дождитесь окончания ответа', true);
+            return;
+        }
+        lastResponseId = null;               // ← главное: обнуляем память
+        clearPendingImage();
+        userInput.value = '';
+
+        // Возвращаем приветственное сообщение
+        chatMessages.innerHTML = `
+            <div class="message ai-message">
+                <div class="message-bubble ai-bubble">
+                    Здравствуйте! Я ваш персональный ИИ-стилист, и я очень рада помочь вам раскрыть вашу индивидуальность через одежду.<br><br>
+                    Мы можем вместе:<br>
+                    • Найти ваш неповторимый стиль<br>
+                    • Подобрать гармоничные образы для важных событий<br>
+                    • Научиться красиво сочетать цвета и фактуры<br>
+                    • Разобрать гардероб и расставить акценты<br><br>
+                    Расскажите, что вас беспокоит или к какому событию вы готовитесь? Можете также выбрать один из быстрых вопросов ниже.
+                </div>
+            </div>`;
+        userInput.focus();
+    }
+
+    // Привязываем кнопку (одна строка)
+    document.getElementById('resetBtn').addEventListener('click', resetChat);
+
+    function showPopup(message, isError = false) {
+        const popup = document.createElement('div');
+        popup.style.cssText = `
+            position: fixed; top: 20px; right: 20px;
+            background: ${isError ? '#F44336' : 'var(--accent-main)'};
+            color: white; padding: 15px 20px; border-radius: 12px;
+            z-index: 10000; box-shadow: var(--shadow);
+            animation: slideIn 0.3s ease;
+        `;
+        popup.textContent = message;
+        document.body.appendChild(popup);
+        setTimeout(() => popup.remove(), 3000);
+    }
+
+    userInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendMessage();
+        }
+    });
+
+    window.addEventListener('load', () => {
+        fetch(`${BACKEND_URL}/api/health`)
+            .then(() => console.log('Бэкенд доступен'))
+            .catch(() => showPopup('Бэкенд не доступен. Проверьте подключение.', true));
+    });
+</script>
+</body>
+</html>
